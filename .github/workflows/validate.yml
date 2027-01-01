@@ -36,6 +36,8 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
+      - name: Set up Aikido Safe Chain
+        run: bash scripts/setup-safe-chain.sh npx npm
       - name: Validate Renovate configuration
         run: >-
           npx --yes --ignore-scripts --package=renovate@44.186.6
