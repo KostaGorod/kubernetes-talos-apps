@@ -36,6 +36,10 @@ Cloudflared uses calendar versions: a new month is minor, a new year is major.
 Top-level `automerge=false` remains; only the exact two-image non-major package
 rule opts in. Both scheduled and manual executions keep normal PR rate limits.
 
+The validation job verifies Aikido Safe Chain before running the Renovate
+configuration validator through npx. The separate Renovate container uses
+its own pinned image. Host package wrappers do not run inside it.
+
 ## Checks and GitHub permissions
 
 The main ruleset requires an up-to-date branch, resolved review threads, and
